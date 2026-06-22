@@ -137,34 +137,20 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Airplane Flight": {
+		"on_update": "airplane.hooks_utils.on_flight_update"
+	}
+}
 
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"airplane.tasks.all"
-# 	],
-# 	"daily": [
-# 		"airplane.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"airplane.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"airplane.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"airplane.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"monthly": [
+		"airplane.tasks.send_rent_reminders"
+	],
+}
 
 # Testing
 # -------

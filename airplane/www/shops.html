@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Airport Shops</title>
+    <link rel="stylesheet" href="/assets/airplane/css/shop_portal.css">
+</head>
+<body>
+    <div class="shop-container">
+        <h1>Airport Shops</h1>
+        <div class="shop-grid">
+            {% for shop in shops %}
+            <div class="shop-card">
+                <h3>{{ shop.shop_name }}</h3>
+                <p class="shop-number">Shop #{{ shop.shop_number }}</p>
+                <p class="shop-airport">{{ shop.airport }}</p>
+                <p class="shop-type">{{ shop.shop_type or "N/A" }}</p>
+                <p class="shop-status {{ shop.status.lower() }}">{{ shop.status }}</p>
+                <p class="shop-rent">Rent: {{ shop.rent_amount or "N/A" }}</p>
+                <a href="/shop?name={{ shop.name }}" class="btn-details">View Details</a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

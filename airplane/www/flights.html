@@ -1,0 +1,25 @@
+<h1>Flights</h1>
+
+{% for flight in flights %}
+
+<div>
+    <h3>{{ flight.name }}</h3>
+
+    <p>
+        {{ flight.source_airport }}
+        →
+        {{ flight.destination_airport }}
+    </p>
+
+    <p>Date: {{ flight.date_of_departure }}</p>
+    <p>Time: {{ flight.time_of_departure }}</p>
+    <p>Duration: {{ flight.duration }}</p>
+
+    <a href="/{{ flight.route }}">
+        View Flight
+    </a>
+
+    <hr>
+</div>
+
+{% endfor %}

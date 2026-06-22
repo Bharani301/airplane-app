@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ shop.shop_name }} - Shop Details</title>
+    <link rel="stylesheet" href="/assets/airplane/css/shop_portal.css">
+</head>
+<body>
+    <div class="shop-container">
+        <a href="/shops" class="btn-back">&larr; Back to Shops</a>
+        <div class="shop-detail">
+            <h1>{{ shop.shop_name }}</h1>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <span class="detail-label">Shop Number</span>
+                    <span class="detail-value">{{ shop.shop_number }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Airport</span>
+                    <span class="detail-value">{{ shop.airport }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Shop Type</span>
+                    <span class="detail-value">{{ shop.shop_type or "N/A" }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Status</span>
+                    <span class="detail-value shop-status {{ shop.status.lower() }}">{{ shop.status }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Area</span>
+                    <span class="detail-value">{{ shop.area or "N/A" }} sq ft</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Rent Amount</span>
+                    <span class="detail-value">{{ shop.rent_amount or "N/A" }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Tenant</span>
+                    <span class="detail-value">{{ shop.tenant or "N/A" }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="detail-label">Contract Expiry</span>
+                    <span class="detail-value">{{ shop.contract_expiry_date or "N/A" }}</span>
+                </div>
+            </div>
+            <a href="/shop-lead?shop={{ shop.name }}" class="btn-details">Interested in this shop?</a>
+        </div>
+    </div>
+</body>
+</html>

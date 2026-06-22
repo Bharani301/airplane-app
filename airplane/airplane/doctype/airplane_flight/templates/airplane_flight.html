@@ -1,0 +1,23 @@
+<h1>{{ doc.name }}</h1>
+
+<p>
+    {{ doc.source_airport }}
+    →
+    {{ doc.destination_airport }}
+</p>
+
+<p>
+    Date: {{ doc.date_of_departure }}
+</p>
+
+<p>
+    Time: {{ doc.time_of_departure }}
+</p>
+
+<p>
+    Duration: {{ doc.duration }}
+</p>
+
+<a href="/flight-booking-web-form/new?flight={{ doc.name }}">
+    Book Flight
+</a>
